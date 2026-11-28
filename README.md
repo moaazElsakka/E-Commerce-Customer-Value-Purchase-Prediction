@@ -1,5 +1,4 @@
 # ShopSense – E-Commerce Customer Intelligence Platform
-
 Database-backed analytics and machine-learning system for customer value and repeat-purchase prediction.
 DEPI Graduation Project – IBM Data Scientist Track (CAI5_AIS4_S4).
 
