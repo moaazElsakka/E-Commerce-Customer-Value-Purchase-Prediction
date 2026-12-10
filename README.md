@@ -15,7 +15,7 @@ https://github.com/moaazElsakka/E-Commerce-Customer-Value-Purchase-Prediction
 **Technical Instructor:** Ahmed Mostafa
 
 ## Documentation
-[Project Documentation (PDF)](ShopSense_Project_Documentation%201.pdf)
+[Project Documentation (PDF)](reports/ShopSense_Project_Documentation.pdf)
 
 ## Status
 Documentation submitted on 19 Oct 2026. Implementation planned for November 2026.

@@ -52,5 +52,5 @@
   "holdout_pr_auc": 0.2831852929690872,
   "holdout_f1": 0.36850642927794264,
   "sklearn_version": "1.9.1",
-  "saved_on": "2026-12-02"
+  "saved_on": "2026-12-10"
 }

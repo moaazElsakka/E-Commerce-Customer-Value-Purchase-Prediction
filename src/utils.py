@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 FE_DIR = PROJECT_DIR / 'data' / 'featured'
 TARGET = 'target'
 ID_COL = 'customer_id'

@@ -1,10 +1,10 @@
 """
 Streamlit GUI for the team pipeline model (04_Modeling.ipynb).
 
-Put this file in the project root (next to utils.py, data/ and models/), then run:
+Put this file in the project root (next to src/, data/ and models/), then run:
     streamlit run app.py
 
-Needs: models/final_model.joblib and models/model_info.json (saved by the notebook).
+Needs: models/champion/model.joblib and models/champion/info.json (saved by the notebook).
 """
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ st.set_page_config(page_title="Customer Model", page_icon="📊", layout="wide")
 
 PROJECT_DIR = Path(__file__).resolve().parent
 MODELS_DIR = PROJECT_DIR / "models"
-DATA_DIR = PROJECT_DIR / "data"
+DATA_DIR = PROJECT_DIR / "data" / "raw"
 
 sns.set_style("whitegrid")
 
@@ -333,8 +333,8 @@ def render_eda():
 # ---------------------------------------------------------------- loading
 @st.cache_resource
 def load_model():
-    model = joblib.load(MODELS_DIR / "final_model.joblib")
-    info = json.load(open(MODELS_DIR / "model_info.json"))
+    model = joblib.load(MODELS_DIR / "champion" / "model.joblib")
+    info = json.load(open(MODELS_DIR / "champion" / "info.json"))
     return model, info
 
 
@@ -343,7 +343,7 @@ def load_reference_features():
     """Optional: engineered features of the test customers (needs utils.py + data/)."""
     import sys
 
-    sys.path.insert(0, str(PROJECT_DIR))
+    sys.path.insert(0, str(PROJECT_DIR / "src"))
     import utils  # noqa: WPS433
 
     _, test_fe = utils.load_features()
@@ -374,7 +374,7 @@ try:
 except Exception as e:  # noqa: BLE001
     st.error(
         "Could not load the model. Run the last cells of 04_Modeling.ipynb first so that "
-        "`models/final_model.joblib` and `models/model_info.json` exist.\n\n" f"Details: {e}"
+        "`models/champion/model.joblib` and `models/champion/info.json` exist.\n\n" f"Details: {e}"
     )
     st.stop()
 
@@ -504,7 +504,7 @@ else:  # Model info
         f"**CV PR-AUC:** {info['cv_pr_auc']}  \n"
         f"**Saved on:** {info['saved_on']} (scikit-learn {info['sklearn_version']})"
     )
-    cv_path = MODELS_DIR / "cv_results.csv"
+    cv_path = PROJECT_DIR / "reports" / "model_comparison.csv"
     if cv_path.exists():
         st.subheader("Cross-validation comparison")
         st.dataframe(pd.read_csv(cv_path), use_container_width=True)
